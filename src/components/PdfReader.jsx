@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Download, Maximize2, Minus, Plus, X } from 'lucide-react';
-// The legacy build keeps older phones (iOS 15/16, older Android) working.
+// pdf.js is pinned to 4.x: its legacy build still carries the fills older browsers need
+// (5.x and later require a browser from late 2023 or newer).
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 

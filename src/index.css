@@ -140,6 +140,16 @@
   }
 }
 
+/* Browsers without aspect-ratio (Safari before 15) still get picture boxes of the right shape. */
+@supports not (aspect-ratio: 1) {
+  .aspect-video {
+    padding-bottom: 56.25%;
+  }
+  .aspect-\[4\/3\] {
+    padding-bottom: 75%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

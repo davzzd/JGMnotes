@@ -18,5 +18,13 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <!-- Runs only in browsers too old to load the site at all, so they get an explanation, not a blank page. -->
+    <script nomodule>
+      document.getElementById('root').innerHTML =
+        '<div style="max-width:28rem;margin:6rem auto;padding:0 1.5rem;text-align:center;font-family:Georgia,serif;color:#1c2330">' +
+        '<h1 style="font-size:1.75rem;font-weight:500">This browser is too old for this site</h1>' +
+        '<p style="margin-top:1rem;font-family:-apple-system,Helvetica,Arial,sans-serif;line-height:1.6;color:#4d5564">' +
+        'Please update your browser, or open this page in a recent version of Chrome or Firefox.</p></div>';
+    </script>
   </body>
 </html>

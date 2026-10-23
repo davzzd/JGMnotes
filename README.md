@@ -27,6 +27,10 @@ Without a `.env` the dev server shows sample data (nothing is saved, any admin l
 
 Import the folder as a Vite project and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as environment variables. `vercel.json` already handles page routing.
 
+## Browser support
+
+Works in browsers from roughly 2021 onwards (Chrome/Edge 87+, Safari 14+, Firefox 78+). Older browsers get a plain message instead of a blank page, and if only the PDF reader fails, the note page still shows with download links. pdf.js is pinned to 4.x on purpose: newer versions need a browser from late 2023.
+
 ## Layout
 
 - `supabase/schema.sql` — tables, access rules, storage bucket

@@ -1,6 +1,7 @@
 import { Suspense, lazy, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Check, ExternalLink, Share2 } from 'lucide-react';
+import ErrorBoundary from '../components/ErrorBoundary';
 import YouTubeEmbed from '../components/YouTubeEmbed';
 import { useNotes } from '../lib/api';
 import { formatDate, formatSize, isPdf, youtubeId } from '../lib/filters';
@@ -39,6 +40,26 @@ function ShareButton({ title }) {
 
 function ReaderFallback() {
   return <div className="skeleton !rounded-sm" style={{ aspectRatio: '1 / 1.414' }} />;
+}
+
+// Shown in place of the reader when it cannot run at all (usually an out-of-date browser).
+function ReaderUnavailable({ files }) {
+  return (
+    <div className="rounded-lg bg-s3 px-6 py-10 text-center">
+      <p className="font-serif text-2xl text-ink">The notes can't be shown in this browser</p>
+      <p className="mx-auto mt-3 max-w-md text-ink2">
+        It looks like this browser is out of date. You can still download the notes and open them on your device,
+        or try a recent version of Chrome or Firefox.
+      </p>
+      <div className="mt-6 flex flex-wrap justify-center gap-2">
+        {files.map((f) => (
+          <a key={f.id} href={f.url} download={f.file_name} className="btn-primary">
+            Download {f.label || 'notes'}
+          </a>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export default function NoteDetail() {
@@ -159,9 +180,11 @@ export default function NoteDetail() {
       {pdfs.length > 0 ? (
         <div className="mt-7 lg:mt-12 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-12">
           <section id="notes">
-            <Suspense fallback={<ReaderFallback />}>
-              <PdfReader key={note.id} files={pdfs} />
-            </Suspense>
+            <ErrorBoundary fallback={<ReaderUnavailable files={pdfs} />}>
+              <Suspense fallback={<ReaderFallback />}>
+                <PdfReader key={note.id} files={pdfs} />
+              </Suspense>
+            </ErrorBoundary>
           </section>
           <aside
             id="about"
