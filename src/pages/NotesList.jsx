@@ -39,11 +39,11 @@ function Featured({ note }) {
       to={`/notes/${note.id}`}
       className="surface lift group mb-3 grid overflow-hidden sm:mb-6 md:grid-cols-[1.45fr_1fr]"
     >
-      {/* Side by side the picture must take its size from the column, not from 16:9, or it spills over the text. */}
+      {/* On phones the box is 4:3 so a square poster stays readable; side by side it takes its size from the column, or it spills over the text. */}
       <Cover
         note={note}
         large
-        className="aspect-video md:aspect-auto md:h-full md:min-h-[320px]"
+        className="aspect-[4/3] md:aspect-auto md:h-full md:min-h-[320px]"
       />
       <div className="flex flex-col justify-center p-5 sm:p-8 lg:p-10">
         <p className="text-sm font-semibold text-accent">
