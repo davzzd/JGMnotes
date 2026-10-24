@@ -39,11 +39,11 @@ function Featured({ note }) {
       to={`/notes/${note.id}`}
       className="surface lift group mb-3 grid overflow-hidden sm:mb-6 md:grid-cols-[1.45fr_1fr]"
     >
-      {/* On phones the box is 4:3 so a square poster stays readable; side by side it takes its size from the column, or it spills over the text. */}
+      {/* Side by side the picture must take its size from the column, not from 16:9, or it spills over the text. */}
       <Cover
         note={note}
         large
-        className="aspect-[4/3] md:aspect-auto md:h-full md:min-h-[320px]"
+        className="aspect-video md:aspect-auto md:h-full md:min-h-[320px]"
       />
       <div className="flex flex-col justify-center p-5 sm:p-8 lg:p-10">
         <p className="text-sm font-semibold text-accent">
@@ -221,9 +221,9 @@ export default function NotesList() {
           {[0, 1, 2].map((i) => (
             <div
               key={i}
-              className="surface flex gap-3.5 overflow-hidden p-3 sm:flex-col sm:gap-0 sm:p-0"
+              className="surface grid grid-cols-[124px_1fr] gap-x-3.5 overflow-hidden p-3 sm:flex sm:flex-col sm:gap-0 sm:p-0"
             >
-              <div className="skeleton aspect-[4/3] w-[108px] shrink-0 sm:aspect-video sm:w-full sm:!rounded-none" />
+              <div className="skeleton aspect-video sm:w-full sm:!rounded-none" />
               <div className="flex-1 space-y-3 py-1 sm:p-5">
                 <div className="skeleton h-3 w-24" />
                 <div className="skeleton h-5 w-4/5" />

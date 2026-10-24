@@ -32,14 +32,10 @@ export default function Cover({ note, large = false, className = '' }) {
     setFit(source.name === 'cover' && img.naturalWidth / img.naturalHeight < WIDE ? 'contain' : 'cover');
   };
 
-  // hqdefault is 4:3 with black bars. A 16:9 box crops them on its own; the large cover and
-  // the 4:3 phone thumbnail are taller than that, so there it is scaled up to push the bars out.
+  // Every box is 16:9 except the large cover beside its text. hqdefault is 4:3 with black bars:
+  // a 16:9 box crops them on its own; the taller large box needs it scaled up to push them out.
   const motion =
-    source?.name !== 'hqdefault'
-      ? 'group-hover:scale-[1.03]'
-      : large
-        ? 'scale-[1.34] group-hover:scale-[1.38]'
-        : 'max-sm:scale-[1.34] sm:group-hover:scale-[1.03]';
+    source?.name === 'hqdefault' && large ? 'scale-[1.34] group-hover:scale-[1.38]' : 'group-hover:scale-[1.03]';
 
   return (
     <div className={`relative overflow-hidden bg-[#1f62ad] ${className}`}>
