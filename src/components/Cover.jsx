@@ -32,10 +32,8 @@ export default function Cover({ note, large = false, className = '' }) {
     setFit(source.name === 'cover' && img.naturalWidth / img.naturalHeight < WIDE ? 'contain' : 'cover');
   };
 
-  // Every box is 16:9 except the large cover beside its text. hqdefault is 4:3 with black bars:
-  // a 16:9 box crops them on its own; the taller large box needs it scaled up to push them out.
-  const motion =
-    source?.name === 'hqdefault' && large ? 'scale-[1.34] group-hover:scale-[1.38]' : 'group-hover:scale-[1.03]';
+  // Every box is 16:9. hqdefault is 4:3 with black bars, which a 16:9 box crops on its own.
+  const motion = 'group-hover:scale-[1.03]';
 
   return (
     <div className={`relative overflow-hidden bg-[#1f62ad] ${className}`}>

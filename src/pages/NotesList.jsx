@@ -37,39 +37,39 @@ function Featured({ note }) {
   return (
     <Link
       to={`/notes/${note.id}`}
-      className="surface lift group mb-3 grid overflow-hidden sm:mb-6 md:grid-cols-[1.45fr_1fr]"
+      className="surface lift group mb-3 grid overflow-hidden sm:mb-6 xl:grid-cols-[1.7fr_1fr]"
     >
-      {/* Side by side the picture must take its size from the column, not from 16:9, or it spills over the text. */}
-      <Cover
-        note={note}
-        large
-        className="aspect-video md:aspect-auto md:h-full md:min-h-[320px]"
-      />
-      <div className="flex flex-col justify-center p-5 sm:p-8 lg:p-10">
-        <p className="text-sm font-semibold text-accent">
-          Latest message · {formatDate(note.sermon_date)}
-        </p>
-        <h2 className="mt-2 font-serif text-[30px] font-medium leading-[1.1] tracking-tight text-ink transition-colors group-hover:text-accent sm:text-[40px]">
-          {note.title}
-        </h2>
-        {note.main_verse && (
-          <p className="mt-2 font-serif text-xl italic text-ink2">
-            {note.main_verse}
+      {/* Always 16:9, so a 16:9 poster fills it exactly: nothing cropped, no empty bands. */}
+      <Cover note={note} large className="aspect-video" />
+      {/* Side by side (xl up), the picture sets the height and the text fits inside it, rather
+          than the text stretching the picture's box to some other shape. */}
+      <div className="relative">
+        <div className="flex flex-col justify-center p-5 sm:p-8 xl:absolute xl:inset-0 xl:[&>*]:shrink-0">
+          <p className="text-sm font-semibold text-accent">
+            Latest message · {formatDate(note.sermon_date)}
           </p>
-        )}
-        <Languages note={note} className="mt-3" />
-        {note.description && (
-          <p className="mt-4 line-clamp-3 leading-relaxed text-ink2">
-            {note.description}
-          </p>
-        )}
-        <span className="btn-primary mt-6 self-start">
-          {note.files.length ? "Read/Download Sermon Notes" : "Open"}
-          <ArrowRight
-            size={16}
-            className="transition-transform duration-200 group-hover:translate-x-1"
-          />
-        </span>
+          <h2 className="mt-2 font-serif text-[30px] font-medium leading-[1.1] tracking-tight text-ink transition-colors group-hover:text-accent sm:text-[40px] xl:line-clamp-3 xl:pb-0.5 xl:text-[32px]">
+            {note.title}
+          </h2>
+          {note.main_verse && (
+            <p className="mt-2 truncate font-serif text-xl italic text-ink2 xl:text-lg">
+              {note.main_verse}
+            </p>
+          )}
+          <Languages note={note} className="mt-3" />
+          {note.description && (
+            <p className="mt-4 line-clamp-3 leading-relaxed text-ink2 xl:mt-3 xl:line-clamp-2">
+              {note.description}
+            </p>
+          )}
+          <span className="btn-primary mt-6 self-start xl:mt-5">
+            {note.files.length ? "Read/Download Sermon Notes" : "Open"}
+            <ArrowRight
+              size={16}
+              className="transition-transform duration-200 group-hover:translate-x-1"
+            />
+          </span>
+        </div>
       </div>
     </Link>
   );
