@@ -1,7 +1,10 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigationType } from 'react-router-dom';
-import { Moon, Sun } from 'lucide-react';
+import { ArrowLeft, Moon, Sun } from 'lucide-react';
 import { isSample } from '../lib/api';
+
+// The main church site, linked from the header and footer.
+const MAIN_SITE = import.meta.env.VITE_MAIN_SITE_URL || 'https://joshuageneration.org';
 
 // Where each page was scrolled to, so Back returns to the same spot in the list.
 const scrollPositions = new Map();
@@ -80,7 +83,15 @@ export default function Layout() {
               </span>
             )}
           </Link>
-          <ThemeToggle />
+          <div className="flex items-center gap-1">
+            {!isAdmin && (
+              <a href={MAIN_SITE} className="btn-ghost !gap-1.5 !rounded-full !px-3.5 !font-medium !text-ink3 hover:!text-ink">
+                <ArrowLeft size={16} />
+                Main site
+              </a>
+            )}
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
@@ -89,7 +100,9 @@ export default function Layout() {
       </main>
 
       <footer className="pb-10 text-center text-xs text-ink3">
-        Joshua Generation Ministries
+        <a href={MAIN_SITE} className="transition-colors hover:text-ink">
+          Joshua Generation Ministries
+        </a>
       </footer>
     </div>
   );
